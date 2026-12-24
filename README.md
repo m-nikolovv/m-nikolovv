@@ -10,6 +10,16 @@ Lately most of my public work has gone into Vibify.
 
 [**Vibify**](https://github.com/Vibify) is a social media backend split into four .NET 11 services: [Identity](https://github.com/Vibify/Vibify.Identity), [Posts](https://github.com/Vibify/Vibify.Posts), [Chats](https://github.com/Vibify/Vibify.Chats) and [Follows](https://github.com/Vibify/Vibify.Follows). They sit behind an [nginx gateway](https://github.com/Vibify/Vibify.Gateway) and talk to each other through Kafka events. It started as a single repository called InstaConnect, and each service now has its own.
 
+| Repository | What it does | CI |
+|---|---|---|
+| [**Vibify.Identity**](https://github.com/Vibify/Vibify.Identity) | Users, sign-in, roles and password reset | [![CI](https://github.com/Vibify/Vibify.Identity/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Vibify/Vibify.Identity/actions/workflows/ci.yml) |
+| [**Vibify.Posts**](https://github.com/Vibify/Vibify.Posts) | Posts, comments and likes | [![CI](https://github.com/Vibify/Vibify.Posts/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Vibify/Vibify.Posts/actions/workflows/ci.yml) |
+| [**Vibify.Chats**](https://github.com/Vibify/Vibify.Chats) | Chats and real-time messages | [![CI](https://github.com/Vibify/Vibify.Chats/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Vibify/Vibify.Chats/actions/workflows/ci.yml) |
+| [**Vibify.Follows**](https://github.com/Vibify/Vibify.Follows) | Followers and real-time notifications | [![CI](https://github.com/Vibify/Vibify.Follows/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Vibify/Vibify.Follows/actions/workflows/ci.yml) |
+| [**Vibify.Gateway**](https://github.com/Vibify/Vibify.Gateway) | The nginx gateway in front of all services | [![CI](https://github.com/Vibify/Vibify.Gateway/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Vibify/Vibify.Gateway/actions/workflows/ci.yml) |
+| [**Vibify.Common**](https://github.com/Vibify/Vibify.Common) | Shared code, published as NuGet packages | [![CI](https://github.com/Vibify/Vibify.Common/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Vibify/Vibify.Common/actions/workflows/ci.yml) |
+| [**Vibify.Infrastructure**](https://github.com/Vibify/Vibify.Infrastructure) | Docker Compose stacks that run the platform | [![CI](https://github.com/Vibify/Vibify.Infrastructure/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Vibify/Vibify.Infrastructure/actions/workflows/ci.yml) |
+
 - Each service follows Clean Architecture, with MediatR commands and queries, FluentValidation and Mapster
 - [Shared code](https://github.com/Vibify/Vibify.Common) and event contracts are versioned and published as NuGet packages
 - Event-driven messaging over Kafka with MassTransit, with SASL authentication, retries for transient failures and a MongoDB inbox and outbox
